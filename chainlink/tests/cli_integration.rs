@@ -1,9 +1,9 @@
 use std::process::Command;
 use tempfile::tempdir;
 
-/// Helper to run chainlink commands in a temp directory
+/// Helper to run ai-chain commands in a temp directory
 fn run_chainlink(dir: &std::path::Path, args: &[&str]) -> (bool, String, String) {
-    let output = Command::new(env!("CARGO_BIN_EXE_chainlink"))
+    let output = Command::new(env!("CARGO_BIN_EXE_ai-chain"))
         .current_dir(dir)
         .args(args)
         .output()

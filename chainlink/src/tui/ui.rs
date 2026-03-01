@@ -70,7 +70,7 @@ fn render_tabs(f: &mut Frame, app: &App, area: Rect) {
                 .borders(Borders::BOTTOM)
                 .border_style(theme::border_style())
                 .title(Span::styled(
-                    " 🔗 CHAINLINK ",
+                    " 🤖 AI-CHAIN ",
                     Style::default()
                         .fg(theme::ACCENT)
                         .add_modifier(Modifier::BOLD),
@@ -599,7 +599,7 @@ fn render_issue_detail(f: &mut Frame, app: &App, area: Rect) {
 // ═══════════════════════════════════════════════════════════
 fn render_milestones(f: &mut Frame, app: &App, area: Rect) {
     if app.milestones.is_empty() {
-        let msg = Paragraph::new("  No milestones yet. Use `chainlink milestone create` to add one.")
+        let msg = Paragraph::new("  No milestones yet. Use `ai-chain milestone create` to add one.")
             .style(theme::dim_style())
             .block(make_block(" 🎯 Milestones "));
         f.render_widget(msg, area);

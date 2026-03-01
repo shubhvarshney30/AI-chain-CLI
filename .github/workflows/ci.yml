@@ -103,7 +103,7 @@ jobs:
         run: cargo build --verbose
 
       - name: Run unit tests
-        run: cargo test --bin chainlink --verbose
+        run: cargo test --bin ai-chain --verbose
 
       - name: Run integration tests
         run: cargo test --test cli_integration --verbose
@@ -135,7 +135,7 @@ jobs:
           key: ${{ runner.os }}-cargo-proptest-${{ hashFiles('chainlink/Cargo.lock') }}
 
       - name: Run property-based tests (extended)
-        run: cargo test proptest --bin chainlink -- --test-threads=1
+        run: cargo test proptest --bin ai-chain -- --test-threads=1
         env:
           PROPTEST_CASES: 1000
 
@@ -195,13 +195,13 @@ jobs:
         include:
           - os: ubuntu-latest
             target: x86_64-unknown-linux-musl
-            artifact: chainlink-linux
+            artifact: ai-chain-linux
           - os: macos-latest
             target: x86_64-apple-darwin
-            artifact: chainlink-macos
+            artifact: ai-chain-macos
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-            artifact: chainlink-win.exe
+            artifact: ai-chain-win.exe
     steps:
       - uses: actions/checkout@v4
 
@@ -221,4 +221,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
-          path: chainlink/target/${{ matrix.target }}/release/chainlink${{ matrix.os == 'windows-latest' && '.exe' || '' }}
+          path: chainlink/target/${{ matrix.target }}/release/ai-chain${{ matrix.os == 'windows-latest' && '.exe' || '' }}

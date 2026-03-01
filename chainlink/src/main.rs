@@ -31,7 +31,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
-    /// Initialize chainlink in the current directory
+    /// Initialize ai-chain in the current directory
     Init {
         /// Force update hooks even if already initialized
         #[arg(short, long)]
@@ -459,7 +459,7 @@ fn find_chainlink_dir() -> Result<PathBuf> {
         }
 
         if !current.pop() {
-            bail!("Not a chainlink repository (or any parent). Run 'chainlink init' first.");
+            bail!("Not an ai-chain repository (or any parent). Run 'ai-chain init' first.");
         }
     }
 }

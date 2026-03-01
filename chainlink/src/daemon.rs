@@ -101,11 +101,11 @@ pub fn status(chainlink_dir: &Path) -> Result<()> {
 }
 
 pub fn run_daemon(chainlink_dir: &Path) -> Result<()> {
-    // Validate that this is a legitimate chainlink directory
+    // Validate that this is a legitimate ai-chain directory
     let db_path = chainlink_dir.join("issues.db");
     if !db_path.exists() {
         anyhow::bail!(
-            "Invalid chainlink directory: {} does not contain issues.db",
+            "Invalid ai-chain directory: {} does not contain issues.db",
             chainlink_dir.display()
         );
     }

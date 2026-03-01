@@ -726,9 +726,7 @@ python context-provider.py --env         # Output as env vars
 
 AI-Chain-CLI is also available as a VS Code extension:
 
-**Install:** Search "Chainlink Issue Tracker" in VS Code Extensions, or visit
-the
-[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Dollspace-gay.chainlink-issue-tracker).
+**Install:** Search "AI-Chain Issue Tracker" in VS Code Extensions.
 
 **Features:**
 
