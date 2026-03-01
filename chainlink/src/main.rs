@@ -13,8 +13,8 @@ use std::path::PathBuf;
 use db::Database;
 
 #[derive(Parser)]
-#[command(name = "chainlink")]
-#[command(about = "A simple, lean issue tracker CLI")]
+#[command(name = "ai-chain")]
+#[command(about = "AI-Chain-CLI: A local-first issue tracker for AI-assisted development")]
 #[command(version)]
 struct Cli {
     /// Quiet mode: only output essential data (IDs, counts)

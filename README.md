@@ -1,26 +1,26 @@
-# 🔗 Chainlink
+# 🤖 AI-Chain-CLI
 
-[![Crates.io](https://img.shields.io/crates/v/chainlink-tracker?style=flat-square)](https://crates.io/crates/chainlink-tracker)
-[![Downloads](https://img.shields.io/crates/d/chainlink-tracker?style=flat-square)](https://crates.io/crates/chainlink-tracker)
-[![License: MIT](https://img.shields.io/crates/l/chainlink-tracker?style=flat-square)](LICENSE)
+[![Crates.io](https://img.shields.io/crates/v/ai-chain-cli?style=flat-square)](https://crates.io/crates/ai-chain-cli)
+[![Downloads](https://img.shields.io/crates/d/ai-chain-cli?style=flat-square)](https://crates.io/crates/ai-chain-cli)
+[![License: MIT](https://img.shields.io/crates/l/ai-chain-cli?style=flat-square)](LICENSE)
 ![AI Generated](https://img.shields.io/badge/Code-AI_Generated-blue?style=flat-square&logo=probot&logoColor=white)
 
 **A local-first issue tracker CLI built for AI-assisted development.** Track
 tasks, manage sessions, and preserve context across AI assistant restarts — all
 from your terminal.
 
-Chainlink solves a real problem: when your AI assistant's context resets
-mid-session, you lose track of what was being worked on. Chainlink keeps that
+AI-Chain-CLI solves a real problem: when your AI assistant's context resets
+mid-session, you lose track of what was being worked on. AI-Chain-CLI keeps that
 memory alive with session handoff notes, breadcrumb actions, and a beautiful
 interactive TUI dashboard.
 
-![Chainlink: The Missing Memory Layer for AI-Assisted Development](images/infographic.png)
+![AI-Chain-CLI: The Missing Memory Layer for AI-Assisted Development](images/infographic.png)
 
 ---
 
 ## 📋 Table of Contents
 
-- [What is Chainlink?](#-what-is-chainlink)
+- [What is AI-Chain-CLI?](#-what-is-ai-chain-cli)
 - [Key Features](#-key-features)
 - [Installation](#-installation)
 - [Quick Start](#-quick-start-get-running-in-60-seconds)
@@ -28,22 +28,22 @@ interactive TUI dashboard.
 - [All CLI Commands](#-all-cli-commands)
 - [Workflow Example](#-workflow-example)
 - [Claude Code Hooks](#-claude-code-hooks)
-- [Using with Any AI Agent](#-using-chainlink-with-any-ai-agent)
+- [Using with Any AI Agent](#-using-ai-chain-cli-with-any-ai-agent)
 - [VS Code Extension](#-vs-code-extension)
 - [Storage & Data](#-storage--data)
 - [Development](#-development)
 
 ---
 
-## 🤔 What is Chainlink?
+## 🤔 What is AI-Chain-CLI?
 
-Chainlink is a **simple command-line tool** that tracks your issues, tasks, and
-progress — all stored locally in a SQLite database. No cloud, no accounts, no
-syncing headaches.
+AI-Chain-CLI is a **simple command-line tool** that tracks your issues, tasks,
+and progress — all stored locally in a SQLite database. No cloud, no accounts,
+no syncing headaches.
 
 It was designed specifically for developers who work with AI coding assistants
 (like Claude, GPT, Cursor, etc.). When your AI assistant's context window resets
-or gets compressed, Chainlink preserves the memory of:
+or gets compressed, AI-Chain-CLI preserves the memory of:
 
 - **What you were working on** (session + active issue)
 - **What you just did** (breadcrumb actions)
@@ -58,7 +58,7 @@ or gets compressed, Chainlink preserves the memory of:
 
 ### 🖥️ Interactive TUI Dashboard
 
-Launch a full-screen terminal interface with `chainlink tui` — a dark-themed,
+Launch a full-screen terminal interface with `ai-chain tui` — a dark-themed,
 keyboard-driven dashboard with 4 tabs (Dashboard, Issues, Milestones, Session),
 live search, priority-colored issues, timer widgets, and popup dialogs for
 creating/managing issues.
@@ -91,7 +91,7 @@ requests, no accounts. Your data stays on your machine.
 
 - **Milestones** — Group issues into releases or epics
 - **Tree View** — See your issue hierarchy at a glance
-- **Smart Recommendations** — `chainlink next` suggests what to work on based on
+- **Smart Recommendations** — `ai-chain next` suggests what to work on based on
   priority and progress
 - **Archiving** — Move old closed issues out of the way
 
@@ -116,24 +116,24 @@ Backup your issues to JSON and restore them anytime.
 ### From crates.io (Recommended)
 
 ```bash
-cargo install chainlink-tracker
+cargo install ai-chain-cli
 ```
 
-After installation, the `chainlink` command will be available in your terminal.
+After installation, the `ai-chain` command will be available in your terminal.
 
 ### Build from Source
 
 ```bash
 # Clone the repository
-git clone https://github.com/dollspace-gay/chainlink.git
-cd chainlink/chainlink
+git clone https://github.com/brainRottedCoder/AI-chain-CLI.git
+cd AI-chain-CLI/chainlink
 
 # Option 1: Install globally
 cargo install --path .
 
 # Option 2: Build without installing
 cargo build --release
-# Binary will be at target/release/chainlink
+# Binary will be at target/release/ai-chain
 ```
 
 ### Requirements
@@ -145,11 +145,11 @@ cargo build --release
 
 ## 🚀 Quick Start (Get Running in 60 Seconds)
 
-### Step 1: Initialize Chainlink in your project
+### Step 1: Initialize AI-Chain-CLI in your project
 
 ```bash
 cd your-project
-chainlink init
+ai-chain init
 ```
 
 This creates a `.chainlink/` folder with the SQLite database and configuration
@@ -159,45 +159,45 @@ files.
 
 ```bash
 # Simple issue
-chainlink create "Fix login bug"
+ai-chain create "Fix login bug"
 
 # Issue with priority and label
-chainlink create "Fix login bug" -p high -l bug
+ai-chain create "Fix login bug" -p high -l bug
 
 # Issue with a description
-chainlink create "Add dark mode" -d "Support light/dark theme toggle"
+ai-chain create "Add dark mode" -d "Support light/dark theme toggle"
 
 # Quick create + label + start working on it (all in one command)
-chainlink quick "Fix token refresh" -p high -l bug
+ai-chain quick "Fix token refresh" -p high -l bug
 
 # Create from a template (auto-fills description structure)
-chainlink create "Login fails on refresh" --template bug
+ai-chain create "Login fails on refresh" --template bug
 ```
 
 ### Step 3: Start a work session
 
 ```bash
 # Begin a session
-chainlink session start
+ai-chain session start
 
-# Tell chainlink which issue you're working on
-chainlink session work 1
+# Tell AI-Chain-CLI which issue you're working on
+ai-chain session work 1
 
 # Record what you're doing (breadcrumbs survive context resets)
-chainlink session action "Investigating token refresh logic"
+ai-chain session action "Investigating token refresh logic"
 ```
 
 ### Step 4: When you're done
 
 ```bash
 # End your session with notes for next time
-chainlink session end --notes "Fixed auth bug, dark mode is next"
+ai-chain session end --notes "Fixed auth bug, dark mode is next"
 ```
 
 ### Step 5: Next time you start working
 
 ```bash
-chainlink session start
+ai-chain session start
 # → Shows you the handoff notes from last session!
 # → "Fixed auth bug, dark mode is next"
 ```
@@ -209,7 +209,7 @@ chainlink session start
 Launch the full interactive dashboard:
 
 ```bash
-chainlink tui
+ai-chain tui
 ```
 
 ### What You'll See
@@ -265,35 +265,35 @@ The TUI has **4 tabs** with a dark Catppuccin-inspired color scheme:
 
 ### Issue Management
 
-| Command                                          | What It Does                                                                                      |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| `chainlink create <title>`                       | Create a new issue                                                                                |
-| `chainlink create <title> -p high`               | Create with priority (low / medium / high / critical)                                             |
-| `chainlink create <title> -d "description"`      | Create with a description                                                                         |
-| `chainlink create <title> --template bug`        | Create from template (bug / feature / refactor / research / audit / investigation / continuation) |
-| `chainlink create <title> --work -l bug`         | Create, label, and immediately start working on it                                                |
-| `chainlink quick <title> [-p high] [-l label]`   | Shorthand: create + label + set as active work item                                               |
-| `chainlink subissue <parent_id> <title>`         | Create a sub-task under a parent issue                                                            |
-| `chainlink subissue <parent_id> <title> -p high` | Sub-task with priority                                                                            |
-| `chainlink list`                                 | List all open issues                                                                              |
-| `chainlink list -s all`                          | List all issues (open + closed)                                                                   |
-| `chainlink list -s closed`                       | List only closed issues                                                                           |
-| `chainlink list -l bug`                          | Filter by label                                                                                   |
-| `chainlink list -p high`                         | Filter by priority                                                                                |
-| `chainlink show <id>`                            | Show full details of an issue                                                                     |
-| `chainlink show <id> --json`                     | Show issue details as JSON                                                                        |
-| `chainlink search "query"`                       | Search issues by text (titles, descriptions, comments)                                            |
-| `chainlink update <id> --title "New Title"`      | Update an issue's title                                                                           |
-| `chainlink update <id> -d "new description"`     | Update description                                                                                |
-| `chainlink update <id> -p critical`              | Change priority                                                                                   |
-| `chainlink close <id>`                           | Close an issue                                                                                    |
-| `chainlink close <id> --no-changelog`            | Close without adding a changelog entry                                                            |
-| `chainlink close-all`                            | Close all open issues                                                                             |
-| `chainlink close-all -l bug`                     | Close all issues with a specific label                                                            |
-| `chainlink close-all -p low`                     | Close all issues with a specific priority                                                         |
-| `chainlink reopen <id>`                          | Reopen a closed issue                                                                             |
-| `chainlink delete <id>`                          | Delete an issue (asks for confirmation)                                                           |
-| `chainlink delete <id> -f`                       | Delete without confirmation                                                                       |
+| Command                                         | What It Does                                                                                      |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `ai-chain create <title>`                       | Create a new issue                                                                                |
+| `ai-chain create <title> -p high`               | Create with priority (low / medium / high / critical)                                             |
+| `ai-chain create <title> -d "description"`      | Create with a description                                                                         |
+| `ai-chain create <title> --template bug`        | Create from template (bug / feature / refactor / research / audit / investigation / continuation) |
+| `ai-chain create <title> --work -l bug`         | Create, label, and immediately start working on it                                                |
+| `ai-chain quick <title> [-p high] [-l label]`   | Shorthand: create + label + set as active work item                                               |
+| `ai-chain subissue <parent_id> <title>`         | Create a sub-task under a parent issue                                                            |
+| `ai-chain subissue <parent_id> <title> -p high` | Sub-task with priority                                                                            |
+| `ai-chain list`                                 | List all open issues                                                                              |
+| `ai-chain list -s all`                          | List all issues (open + closed)                                                                   |
+| `ai-chain list -s closed`                       | List only closed issues                                                                           |
+| `ai-chain list -l bug`                          | Filter by label                                                                                   |
+| `ai-chain list -p high`                         | Filter by priority                                                                                |
+| `ai-chain show <id>`                            | Show full details of an issue                                                                     |
+| `ai-chain show <id> --json`                     | Show issue details as JSON                                                                        |
+| `ai-chain search "query"`                       | Search issues by text (titles, descriptions, comments)                                            |
+| `ai-chain update <id> --title "New Title"`      | Update an issue's title                                                                           |
+| `ai-chain update <id> -d "new description"`     | Update description                                                                                |
+| `ai-chain update <id> -p critical`              | Change priority                                                                                   |
+| `ai-chain close <id>`                           | Close an issue                                                                                    |
+| `ai-chain close <id> --no-changelog`            | Close without adding a changelog entry                                                            |
+| `ai-chain close-all`                            | Close all open issues                                                                             |
+| `ai-chain close-all -l bug`                     | Close all issues with a specific label                                                            |
+| `ai-chain close-all -p low`                     | Close all issues with a specific priority                                                         |
+| `ai-chain reopen <id>`                          | Reopen a closed issue                                                                             |
+| `ai-chain delete <id>`                          | Delete an issue (asks for confirmation)                                                           |
+| `ai-chain delete <id> -f`                       | Delete without confirmation                                                                       |
 
 > **💡 Tip:** Add `--quiet` / `-q` to any command for minimal output (just the
 > ID), useful for scripting and piping.
@@ -302,11 +302,11 @@ The TUI has **4 tabs** with a dark Catppuccin-inspired color scheme:
 
 ### Comments & Labels
 
-| Command                          | What It Does                 |
-| -------------------------------- | ---------------------------- |
-| `chainlink comment <id> "text"`  | Add a comment to an issue    |
-| `chainlink label <id> <label>`   | Add a label to an issue      |
-| `chainlink unlabel <id> <label>` | Remove a label from an issue |
+| Command                         | What It Does                 |
+| ------------------------------- | ---------------------------- |
+| `ai-chain comment <id> "text"`  | Add a comment to an issue    |
+| `ai-chain label <id> <label>`   | Add a label to an issue      |
+| `ai-chain unlabel <id> <label>` | Remove a label from an issue |
 
 ---
 
@@ -314,26 +314,26 @@ The TUI has **4 tabs** with a dark Catppuccin-inspired color scheme:
 
 Dependencies let you say "issue A can't be done until issue B is finished."
 
-| Command                               | What It Does                                    |
-| ------------------------------------- | ----------------------------------------------- |
-| `chainlink block <id> <blocker_id>`   | Mark an issue as blocked by another             |
-| `chainlink unblock <id> <blocker_id>` | Remove a blocking relationship                  |
-| `chainlink blocked`                   | Show all currently blocked issues               |
-| `chainlink ready`                     | Show issues ready to work on (no open blockers) |
+| Command                              | What It Does                                    |
+| ------------------------------------ | ----------------------------------------------- |
+| `ai-chain block <id> <blocker_id>`   | Mark an issue as blocked by another             |
+| `ai-chain unblock <id> <blocker_id>` | Remove a blocking relationship                  |
+| `ai-chain blocked`                   | Show all currently blocked issues               |
+| `ai-chain ready`                     | Show issues ready to work on (no open blockers) |
 
 **Example:**
 
 ```bash
 # Issue #3 can't start until issue #1 is done
-chainlink block 3 1
+ai-chain block 3 1
 
 # Now #3 won't show up in "ready" until #1 is closed
-chainlink ready
+ai-chain ready
 # → Only shows issues with no blockers
 
 # Once you close #1, issue #3 becomes ready
-chainlink close 1
-chainlink ready
+ai-chain close 1
+ai-chain ready
 # → Now #3 appears!
 ```
 
@@ -343,10 +343,10 @@ chainlink ready
 
 Link issues that are related but don't block each other.
 
-| Command                          | What It Does            |
-| -------------------------------- | ----------------------- |
-| `chainlink relate <id1> <id2>`   | Link two related issues |
-| `chainlink unrelate <id1> <id2>` | Remove relationship     |
+| Command                         | What It Does            |
+| ------------------------------- | ----------------------- |
+| `ai-chain relate <id1> <id2>`   | Link two related issues |
+| `ai-chain unrelate <id1> <id2>` | Remove relationship     |
 
 ---
 
@@ -354,30 +354,30 @@ Link issues that are related but don't block each other.
 
 Group issues into milestones (like sprints, releases, or epics).
 
-| Command                                                | What It Does                        |
-| ------------------------------------------------------ | ----------------------------------- |
-| `chainlink milestone create <name>`                    | Create a new milestone              |
-| `chainlink milestone create <name> -d "description"`   | Create with description             |
-| `chainlink milestone list`                             | List all milestones                 |
-| `chainlink milestone show <id>`                        | Show milestone details and progress |
-| `chainlink milestone add <milestone_id> <issue_id>`    | Add an issue to a milestone         |
-| `chainlink milestone remove <milestone_id> <issue_id>` | Remove an issue from a milestone    |
-| `chainlink milestone close <id>`                       | Close a milestone                   |
-| `chainlink milestone delete <id>`                      | Delete a milestone                  |
+| Command                                               | What It Does                        |
+| ----------------------------------------------------- | ----------------------------------- |
+| `ai-chain milestone create <name>`                    | Create a new milestone              |
+| `ai-chain milestone create <name> -d "description"`   | Create with description             |
+| `ai-chain milestone list`                             | List all milestones                 |
+| `ai-chain milestone show <id>`                        | Show milestone details and progress |
+| `ai-chain milestone add <milestone_id> <issue_id>`    | Add an issue to a milestone         |
+| `ai-chain milestone remove <milestone_id> <issue_id>` | Remove an issue from a milestone    |
+| `ai-chain milestone close <id>`                       | Close a milestone                   |
+| `ai-chain milestone delete <id>`                      | Delete a milestone                  |
 
 **Example:**
 
 ```bash
 # Create a milestone for v1.0 release
-chainlink milestone create "v1.0 Release" -d "First public release"
+ai-chain milestone create "v1.0 Release" -d "First public release"
 
 # Add issues to it
-chainlink milestone add 1 3
-chainlink milestone add 1 4
-chainlink milestone add 1 5
+ai-chain milestone add 1 3
+ai-chain milestone add 1 4
+ai-chain milestone add 1 5
 
 # Check progress
-chainlink milestone show 1
+ai-chain milestone show 1
 # → Shows 0/3 issues closed, with issue list
 ```
 
@@ -387,37 +387,37 @@ chainlink milestone show 1
 
 Move old closed issues out of the way to keep your active list clean.
 
-| Command                          | What It Does                                   |
-| -------------------------------- | ---------------------------------------------- |
-| `chainlink archive add <id>`     | Archive a closed issue                         |
-| `chainlink archive remove <id>`  | Restore an archived issue                      |
-| `chainlink archive list`         | List all archived issues                       |
-| `chainlink archive older <days>` | Archive all issues closed more than N days ago |
+| Command                         | What It Does                                   |
+| ------------------------------- | ---------------------------------------------- |
+| `ai-chain archive add <id>`     | Archive a closed issue                         |
+| `ai-chain archive remove <id>`  | Restore an archived issue                      |
+| `ai-chain archive list`         | List all archived issues                       |
+| `ai-chain archive older <days>` | Archive all issues closed more than N days ago |
 
 **Example:**
 
 ```bash
 # Archive everything closed more than 30 days ago
-chainlink archive older 30
+ai-chain archive older 30
 
 # View archived issues
-chainlink archive list
+ai-chain archive list
 
 # Restore one if needed
-chainlink archive remove 5
+ai-chain archive remove 5
 ```
 
 ---
 
 ### Smart Navigation
 
-| Command                  | What It Does                                                             |
-| ------------------------ | ------------------------------------------------------------------------ |
-| `chainlink next`         | Recommends the best issue to work on next (based on priority + progress) |
-| `chainlink tree`         | Show all issues in a tree hierarchy (parent/subissue relationships)      |
-| `chainlink tree -s open` | Show only open issues in tree view                                       |
+| Command                 | What It Does                                                             |
+| ----------------------- | ------------------------------------------------------------------------ |
+| `ai-chain next`         | Recommends the best issue to work on next (based on priority + progress) |
+| `ai-chain tree`         | Show all issues in a tree hierarchy (parent/subissue relationships)      |
+| `ai-chain tree -s open` | Show only open issues in tree view                                       |
 
-`chainlink next` uses a scoring algorithm:
+`ai-chain next` uses a scoring algorithm:
 
 - **Critical = 400 points**, High = 300, Medium = 200, Low = 100
 - **+50 bonus** for partially-complete issues (finish what you started!)
@@ -429,11 +429,11 @@ chainlink archive remove 5
 
 Track how long you spend on each issue.
 
-| Command                | What It Does               |
-| ---------------------- | -------------------------- |
-| `chainlink start <id>` | Start a timer for an issue |
-| `chainlink stop`       | Stop the current timer     |
-| `chainlink timer`      | Show current timer status  |
+| Command               | What It Does               |
+| --------------------- | -------------------------- |
+| `ai-chain start <id>` | Start a timer for an issue |
+| `ai-chain stop`       | Stop the current timer     |
+| `ai-chain timer`      | Show current timer status  |
 
 The TUI dashboard also shows a live timer widget — press `t` to start/stop.
 
@@ -441,18 +441,18 @@ The TUI dashboard also shows a live timer widget — press `t` to start/stop.
 
 ### Session Management
 
-Sessions are chainlink's killer feature. They preserve context across AI
+Sessions are AI-Chain-CLI's killer feature. They preserve context across AI
 assistant restarts.
 
-| Command                                | What It Does                                          |
-| -------------------------------------- | ----------------------------------------------------- |
-| `chainlink session start`              | Start a new session (shows previous handoff notes)    |
-| `chainlink session work <id>`          | Set which issue you're currently working on           |
-| `chainlink session action "text"`      | Record a breadcrumb (survives AI context compression) |
-| `chainlink session status`             | Show current session info and duration                |
-| `chainlink session end`                | End the current session                               |
-| `chainlink session end --notes "text"` | End with handoff notes for the next session           |
-| `chainlink session last-handoff`       | View handoff notes from the previous session          |
+| Command                               | What It Does                                          |
+| ------------------------------------- | ----------------------------------------------------- |
+| `ai-chain session start`              | Start a new session (shows previous handoff notes)    |
+| `ai-chain session work <id>`          | Set which issue you're currently working on           |
+| `ai-chain session action "text"`      | Record a breadcrumb (survives AI context compression) |
+| `ai-chain session status`             | Show current session info and duration                |
+| `ai-chain session end`                | End the current session                               |
+| `ai-chain session end --notes "text"` | End with handoff notes for the next session           |
+| `ai-chain session last-handoff`       | View handoff notes from the previous session          |
 
 **How sessions help with AI assistants:**
 
@@ -467,12 +467,12 @@ assistant restarts.
 
 ### Export & Import
 
-| Command                           | What It Does                                 |
-| --------------------------------- | -------------------------------------------- |
-| `chainlink export`                | Export all issues to JSON (prints to screen) |
-| `chainlink export -o backup.json` | Export to a file                             |
-| `chainlink export -f markdown`    | Export as markdown                           |
-| `chainlink import backup.json`    | Import issues from a JSON file               |
+| Command                          | What It Does                                 |
+| -------------------------------- | -------------------------------------------- |
+| `ai-chain export`                | Export all issues to JSON (prints to screen) |
+| `ai-chain export -o backup.json` | Export to a file                             |
+| `ai-chain export -f markdown`    | Export as markdown                           |
+| `ai-chain import backup.json`    | Import issues from a JSON file               |
 
 ---
 
@@ -480,19 +480,19 @@ assistant restarts.
 
 Scan your codebase for duplicated code and auto-create issues.
 
-| Command                        | What It Does                           |
-| ------------------------------ | -------------------------------------- |
-| `chainlink cpitd scan [paths]` | Scan for code clones and create issues |
-| `chainlink cpitd status`       | Show current clone detection status    |
-| `chainlink cpitd clear`        | Clear all clone detection data         |
+| Command                       | What It Does                           |
+| ----------------------------- | -------------------------------------- |
+| `ai-chain cpitd scan [paths]` | Scan for code clones and create issues |
+| `ai-chain cpitd status`       | Show current clone detection status    |
+| `ai-chain cpitd clear`        | Clear all clone detection data         |
 
 ---
 
 ### Interactive TUI
 
-| Command         | What It Does                                   |
-| --------------- | ---------------------------------------------- |
-| `chainlink tui` | Launch the full interactive terminal dashboard |
+| Command        | What It Does                                   |
+| -------------- | ---------------------------------------------- |
+| `ai-chain tui` | Launch the full interactive terminal dashboard |
 
 See the [TUI Dashboard section](#-interactive-tui-dashboard) for details and
 keyboard shortcuts.
@@ -503,21 +503,21 @@ keyboard shortcuts.
 
 The daemon auto-flushes session state every 30 seconds in the background.
 
-| Command                   | What It Does               |
-| ------------------------- | -------------------------- |
-| `chainlink daemon start`  | Start background daemon    |
-| `chainlink daemon status` | Check if daemon is running |
-| `chainlink daemon stop`   | Stop the daemon            |
+| Command                  | What It Does               |
+| ------------------------ | -------------------------- |
+| `ai-chain daemon start`  | Start background daemon    |
+| `ai-chain daemon status` | Check if daemon is running |
+| `ai-chain daemon stop`   | Stop the daemon            |
 
 ---
 
 ### Utility Commands
 
-| Command                  | What It Does                                       |
-| ------------------------ | -------------------------------------------------- |
-| `chainlink tested`       | Mark tests as run (resets test reminder)           |
-| `chainlink init`         | Initialize chainlink in current directory          |
-| `chainlink init --force` | Re-initialize (resets hooks and rules to defaults) |
+| Command                 | What It Does                                       |
+| ----------------------- | -------------------------------------------------- |
+| `ai-chain tested`       | Mark tests as run (resets test reminder)           |
+| `ai-chain init`         | Initialize ai-chain in current directory           |
+| `ai-chain init --force` | Re-initialize (resets hooks and rules to defaults) |
 
 ---
 
@@ -527,7 +527,7 @@ Here's what a typical workflow looks like:
 
 ```bash
 # Morning: Start a new session
-$ chainlink session start
+$ ai-chain session start
 Previous session ended: 2026-01-15 09:00
 Handoff notes:
   Working on auth bug. Found issue in token refresh.
@@ -535,27 +535,27 @@ Handoff notes:
 Session #5 started.
 
 # Quick create + label + start working in one step
-$ chainlink quick "Fix token refresh" -p high -l bug
+$ ai-chain quick "Fix token refresh" -p high -l bug
 Created issue #3
 Now working on: #3 Fix token refresh
 
 # Record breadcrumbs as you work (survives context compression)
-$ chainlink session action "Found root cause in refresh_token()"
+$ ai-chain session action "Found root cause in refresh_token()"
 
 # Add a comment with your findings
-$ chainlink comment 3 "Fixed the token refresh issue"
+$ ai-chain comment 3 "Fixed the token refresh issue"
 
 # Close the issue when done
-$ chainlink close 3
+$ ai-chain close 3
 Closed issue #3
 
 # See what's next
-$ chainlink ready
+$ ai-chain ready
 Ready issues (no blockers):
   #2    medium   Add dark mode
 
 # End session with notes for tomorrow
-$ chainlink session end --notes "Closed auth bug #3. Dark mode is next."
+$ ai-chain session end --notes "Closed auth bug #3. Dark mode is next."
 Session #5 ended.
 Handoff notes saved.
 ```
@@ -563,7 +563,7 @@ Handoff notes saved.
 Or skip the CLI workflow entirely and use the interactive TUI:
 
 ```bash
-$ chainlink tui
+$ ai-chain tui
 # → Full dashboard with all your issues, sessions, timers, and more!
 ```
 
@@ -580,20 +580,20 @@ labels, time_entries, milestones, milestone_issues.
 **To back up your data:**
 
 ```bash
-chainlink export -o backup.json
+ai-chain export -o backup.json
 ```
 
 **To restore:**
 
 ```bash
-chainlink import backup.json
+ai-chain import backup.json
 ```
 
 ---
 
 ## 🤖 Claude Code Hooks
 
-Chainlink includes behavioral hooks for
+AI-Chain-CLI includes behavioral hooks for
 [Claude Code](https://claude.com/claude-code) that inject best practice
 reminders into AI sessions.
 
@@ -653,11 +653,11 @@ Edit markdown files in `.chainlink/rules/` to customize:
 | `tracking-relaxed.md`        | Relaxed mode instructions              |
 | `rust.md`, `python.md`, etc. | Language-specific best practices       |
 
-To reset rules to defaults: `chainlink init --force`
+To reset rules to defaults: `ai-chain init --force`
 
 ---
 
-## 🔌 Using Chainlink with Any AI Agent
+## 🔌 Using AI-Chain-CLI with Any AI Agent
 
 The context provider script (`context-provider.py`) generates context that can
 be injected into **any** AI assistant's prompt.
@@ -667,14 +667,14 @@ be injected into **any** AI assistant's prompt.
 **Bash/Zsh** — add to `~/.bashrc` or `~/.zshrc`:
 
 ```bash
-# Generic AI wrapper - prepends chainlink context to any prompt
+# Generic AI wrapper - prepends ai-chain context to any prompt
 ai() {
     local ctx=$(python ~/.chainlink/integrations/context-provider.py 2>/dev/null)
     echo -e "$ctx\n\n---\nUser: $*" | your-llm-cli
 }
 
 # Copy context to clipboard for pasting into web UIs
-chainlink-ctx() {
+ai-chain-ctx() {
     python ~/.chainlink/integrations/context-provider.py --clipboard
 }
 ```
@@ -724,7 +724,7 @@ python context-provider.py --env         # Output as env vars
 
 ## 🔵 VS Code Extension
 
-Chainlink is also available as a VS Code extension:
+AI-Chain-CLI is also available as a VS Code extension:
 
 **Install:** Search "Chainlink Issue Tracker" in VS Code Extensions, or visit
 the
@@ -758,7 +758,7 @@ cargo build --release
 ### Project Structure
 
 ```
-chainlink/
+AI-chain-CLI/
 ├── src/
 │   ├── main.rs          # CLI entry point (clap commands)
 │   ├── lib.rs           # Library exports

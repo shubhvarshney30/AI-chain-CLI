@@ -4,7 +4,7 @@ use arbitrary::Arbitrary;
 use libfuzzer_sys::fuzz_target;
 use tempfile::tempdir;
 
-use chainlink::db::Database;
+use ai_chain::db::Database;
 
 #[derive(Arbitrary, Debug, Clone)]
 enum DependencyOp {
