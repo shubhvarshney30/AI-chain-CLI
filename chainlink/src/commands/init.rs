@@ -243,10 +243,10 @@ pub fn run(path: &Path, force: bool) -> Result<()> {
         }
     }
 
-    println!("Chainlink initialized successfully!");
+    println!("AI-Chain initialized successfully!");
     println!("\nNext steps:");
-    println!("  chainlink session start     # Start a session");
-    println!("  chainlink create \"Task\"     # Create an issue");
+    println!("  ai-chain session start     # Start a session");
+    println!("  ai-chain create \"Task\"     # Create an issue");
 
     Ok(())
 }

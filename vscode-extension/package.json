@@ -1,9 +1,9 @@
 {
-  "name": "chainlink-issue-tracker",
-  "displayName": "Chainlink Issue Tracker",
+  "name": "ai-chain-issue-tracker",
+  "displayName": "AI-Chain Issue Tracker",
   "description": "A simple, lean issue tracker for AI-assisted development",
   "version": "0.5.1",
-  "publisher": "Dollspace-gay",
+  "publisher": "brainRottedCoder",
   "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.109.0"
@@ -25,152 +25,152 @@
   "contributes": {
     "commands": [
       {
-        "command": "chainlink.init",
-        "title": "Chainlink: Initialize Project"
+        "command": "ai-chain.init",
+        "title": "AI-Chain: Initialize Project"
       },
       {
-        "command": "chainlink.sessionStart",
-        "title": "Chainlink: Start Session"
+        "command": "ai-chain.sessionStart",
+        "title": "AI-Chain: Start Session"
       },
       {
-        "command": "chainlink.sessionEnd",
-        "title": "Chainlink: End Session"
+        "command": "ai-chain.sessionEnd",
+        "title": "AI-Chain: End Session"
       },
       {
-        "command": "chainlink.sessionStatus",
-        "title": "Chainlink: Session Status"
+        "command": "ai-chain.sessionStatus",
+        "title": "AI-Chain: Session Status"
       },
       {
-        "command": "chainlink.sessionWork",
-        "title": "Chainlink: Set Working Issue"
+        "command": "ai-chain.sessionWork",
+        "title": "AI-Chain: Set Working Issue"
       },
       {
-        "command": "chainlink.sessionAction",
-        "title": "Chainlink: Record Action Breadcrumb"
+        "command": "ai-chain.sessionAction",
+        "title": "AI-Chain: Record Action Breadcrumb"
       },
       {
-        "command": "chainlink.sessionLastHandoff",
-        "title": "Chainlink: Show Last Handoff Notes"
+        "command": "ai-chain.sessionLastHandoff",
+        "title": "AI-Chain: Show Last Handoff Notes"
       },
       {
-        "command": "chainlink.daemonStart",
-        "title": "Chainlink: Start Daemon"
+        "command": "ai-chain.daemonStart",
+        "title": "AI-Chain: Start Daemon"
       },
       {
-        "command": "chainlink.daemonStop",
-        "title": "Chainlink: Stop Daemon"
+        "command": "ai-chain.daemonStop",
+        "title": "AI-Chain: Stop Daemon"
       },
       {
-        "command": "chainlink.daemonStatus",
-        "title": "Chainlink: Daemon Status"
+        "command": "ai-chain.daemonStatus",
+        "title": "AI-Chain: Daemon Status"
       },
       {
-        "command": "chainlink.listIssues",
-        "title": "Chainlink: List Issues"
+        "command": "ai-chain.listIssues",
+        "title": "AI-Chain: List Issues"
       },
       {
-        "command": "chainlink.createIssue",
-        "title": "Chainlink: Create Issue"
+        "command": "ai-chain.createIssue",
+        "title": "AI-Chain: Create Issue"
       },
       {
-        "command": "chainlink.quickCreate",
-        "title": "Chainlink: Quick Create (Create + Label + Work)"
+        "command": "ai-chain.quickCreate",
+        "title": "AI-Chain: Quick Create (Create + Label + Work)"
       },
       {
-        "command": "chainlink.createWithTemplate",
-        "title": "Chainlink: Create from Template"
+        "command": "ai-chain.createWithTemplate",
+        "title": "AI-Chain: Create from Template"
       },
       {
-        "command": "chainlink.createSubissue",
-        "title": "Chainlink: Create Subissue"
+        "command": "ai-chain.createSubissue",
+        "title": "AI-Chain: Create Subissue"
       },
       {
-        "command": "chainlink.showIssue",
-        "title": "Chainlink: Show Issue Details"
+        "command": "ai-chain.showIssue",
+        "title": "AI-Chain: Show Issue Details"
       },
       {
-        "command": "chainlink.updateIssue",
-        "title": "Chainlink: Update Issue"
+        "command": "ai-chain.updateIssue",
+        "title": "AI-Chain: Update Issue"
       },
       {
-        "command": "chainlink.closeIssue",
-        "title": "Chainlink: Close Issue"
+        "command": "ai-chain.closeIssue",
+        "title": "AI-Chain: Close Issue"
       },
       {
-        "command": "chainlink.closeAllIssues",
-        "title": "Chainlink: Close All Issues"
+        "command": "ai-chain.closeAllIssues",
+        "title": "AI-Chain: Close All Issues"
       },
       {
-        "command": "chainlink.reopenIssue",
-        "title": "Chainlink: Reopen Issue"
+        "command": "ai-chain.reopenIssue",
+        "title": "AI-Chain: Reopen Issue"
       },
       {
-        "command": "chainlink.deleteIssue",
-        "title": "Chainlink: Delete Issue"
+        "command": "ai-chain.deleteIssue",
+        "title": "AI-Chain: Delete Issue"
       },
       {
-        "command": "chainlink.addComment",
-        "title": "Chainlink: Add Comment"
+        "command": "ai-chain.addComment",
+        "title": "AI-Chain: Add Comment"
       },
       {
-        "command": "chainlink.addLabel",
-        "title": "Chainlink: Add Label"
+        "command": "ai-chain.addLabel",
+        "title": "AI-Chain: Add Label"
       },
       {
-        "command": "chainlink.removeLabel",
-        "title": "Chainlink: Remove Label"
+        "command": "ai-chain.removeLabel",
+        "title": "AI-Chain: Remove Label"
       },
       {
-        "command": "chainlink.blockIssue",
-        "title": "Chainlink: Block Issue"
+        "command": "ai-chain.blockIssue",
+        "title": "AI-Chain: Block Issue"
       },
       {
-        "command": "chainlink.unblockIssue",
-        "title": "Chainlink: Unblock Issue"
+        "command": "ai-chain.unblockIssue",
+        "title": "AI-Chain: Unblock Issue"
       },
       {
-        "command": "chainlink.readyIssues",
-        "title": "Chainlink: Show Ready Issues"
+        "command": "ai-chain.readyIssues",
+        "title": "AI-Chain: Show Ready Issues"
       },
       {
-        "command": "chainlink.blockedIssues",
-        "title": "Chainlink: Show Blocked Issues"
+        "command": "ai-chain.blockedIssues",
+        "title": "AI-Chain: Show Blocked Issues"
       },
       {
-        "command": "chainlink.relateIssues",
-        "title": "Chainlink: Relate Issues"
+        "command": "ai-chain.relateIssues",
+        "title": "AI-Chain: Relate Issues"
       },
       {
-        "command": "chainlink.unrelateIssues",
-        "title": "Chainlink: Unrelate Issues"
+        "command": "ai-chain.unrelateIssues",
+        "title": "AI-Chain: Unrelate Issues"
       },
       {
-        "command": "chainlink.nextIssue",
-        "title": "Chainlink: Suggest Next Issue"
+        "command": "ai-chain.nextIssue",
+        "title": "AI-Chain: Suggest Next Issue"
       },
       {
-        "command": "chainlink.treeView",
-        "title": "Chainlink: Show Issue Tree"
+        "command": "ai-chain.treeView",
+        "title": "AI-Chain: Show Issue Tree"
       },
       {
-        "command": "chainlink.searchIssues",
-        "title": "Chainlink: Search Issues"
+        "command": "ai-chain.searchIssues",
+        "title": "AI-Chain: Search Issues"
       }
     ],
     "configuration": {
-      "title": "Chainlink Issue Tracker",
+      "title": "AI-Chain Issue Tracker",
       "properties": {
-        "chainlink.binaryPath": {
+        "ai-chain.binaryPath": {
           "type": "string",
           "default": "",
-          "description": "Override path to the chainlink binary (for development/debugging). Leave empty to use bundled binary."
+          "description": "Override path to the ai-chain binary (for development/debugging). Leave empty to use bundled binary."
         },
-        "chainlink.autoStartDaemon": {
+        "ai-chain.autoStartDaemon": {
           "type": "boolean",
           "default": true,
           "description": "Automatically start the daemon when a .chainlink project is detected."
         },
-        "chainlink.showOutputChannel": {
+        "ai-chain.showOutputChannel": {
           "type": "boolean",
           "default": false,
           "description": "Show output channel for daemon logs."
@@ -198,11 +198,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/dollspace-gay/chainlink"
+    "url": "https://github.com/brainRottedCoder/ai-chain"
   },
   "bugs": {
-    "url": "https://github.com/dollspace-gay/chainlink/issues"
+    "url": "https://github.com/brainRottedCoder/ai-chain/issues"
   },
-  "homepage": "https://github.com/dollspace-gay/chainlink#readme",
+  "homepage": "https://github.com/brainRottedCoder/ai-chain#readme",
   "license": "MIT"
 }

@@ -53,7 +53,7 @@ pub fn status(db: &Database) -> Result<()> {
     let session = match db.get_current_session()? {
         Some(s) => s,
         None => {
-            println!("No active session. Use 'chainlink session start' to begin.");
+            println!("No active session. Use 'ai-chain session start' to begin.");
             return Ok(());
         }
     };
@@ -88,7 +88,7 @@ pub fn status(db: &Database) -> Result<()> {
 pub fn work(db: &Database, issue_id: i64) -> Result<()> {
     let session = match db.get_current_session()? {
         Some(s) => s,
-        None => bail!("No active session. Use 'chainlink session start' first."),
+        None => bail!("No active session. Use 'ai-chain session start' first."),
     };
 
     let issue = match db.get_issue(issue_id)? {
@@ -104,7 +104,7 @@ pub fn work(db: &Database, issue_id: i64) -> Result<()> {
 pub fn action(db: &Database, text: &str) -> Result<()> {
     let session = match db.get_current_session()? {
         Some(s) => s,
-        None => bail!("No active session. Use 'chainlink session start' first."),
+        None => bail!("No active session. Use 'ai-chain session start' first."),
     };
 
     db.set_session_action(session.id, text)?;

@@ -11,12 +11,12 @@ let outputChannel: vscode.OutputChannel;
 let statusBarItem: vscode.StatusBarItem;
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
-    outputChannel = vscode.window.createOutputChannel('Chainlink');
+    outputChannel = vscode.window.createOutputChannel('AI-Chain');
     context.subscriptions.push(outputChannel);
 
     // Create status bar item
     statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
-    statusBarItem.command = 'chainlink.daemonStatus';
+    statusBarItem.command = 'ai-chain.daemonStatus';
     context.subscriptions.push(statusBarItem);
 
     // Validate binaries are present
@@ -24,7 +24,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     if (!validation.valid) {
         outputChannel.appendLine(`Binary validation failed: ${validation.error}`);
         vscode.window.showErrorMessage(
-            `Chainlink: Binary not found for your platform. ${validation.error}`
+            `AI-Chain: Binary not found for your platform. ${validation.error}`
         );
         return;
     }
@@ -39,7 +39,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     try {
         const installed = await installToUserBin(context.extensionPath, outputChannel);
         if (installed) {
-            outputChannel.appendLine(`Installed chainlink to user bin directory`);
+            outputChannel.appendLine(`Installed ai-chain to user bin directory`);
         }
     } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
@@ -56,7 +56,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     }
 
     // Get configuration
-    const config = vscode.workspace.getConfiguration('chainlink');
+    const config = vscode.workspace.getConfiguration('ai-chain');
     const overridePath = config.get<string>('binaryPath');
     const autoStart = config.get<boolean>('autoStartDaemon', true);
     const showOutput = config.get<boolean>('showOutputChannel', false);
@@ -72,8 +72,8 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     // Register commands
     registerCommands(context);
 
-    // Auto-start daemon if configured and .chainlink exists
-    if (autoStart && daemonManager.hasChainlinkProject()) {
+    // Auto-start daemon if configured and .ai-chain exists
+    if (autoStart && daemonManager.hasAiChainProject()) {
         try {
             await daemonManager.start();
             updateStatusBar(true);
@@ -92,7 +92,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     // Watch for configuration changes
     context.subscriptions.push(
         vscode.workspace.onDidChangeConfiguration((e) => {
-            if (e.affectsConfiguration('chainlink')) {
+            if (e.affectsConfiguration('ai-chain')) {
                 handleConfigChange();
             }
         })
@@ -103,7 +103,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         checkPythonForHooks(workspaceFolder, outputChannel);
     }
 
-    outputChannel.appendLine('Chainlink extension activated');
+    outputChannel.appendLine('AI-Chain extension activated');
 }
 
 export function deactivate(): void {
@@ -113,7 +113,7 @@ export function deactivate(): void {
         daemonManager.dispose();
         daemonManager = null;
     }
-    outputChannel?.appendLine('Chainlink extension deactivated');
+    outputChannel?.appendLine('AI-Chain extension deactivated');
 }
 
 function registerCommands(context: vscode.ExtensionContext): void {
@@ -122,16 +122,16 @@ function registerCommands(context: vscode.ExtensionContext): void {
     };
 
     // ── Init ──
-    reg('chainlink.init', async () => {
-        await executeChainlinkCommand(['init'], 'Initializing chainlink project...');
+    reg('ai-chain.init', async () => {
+        await executeAiChainCommand(['init'], 'Initializing ai-chain project...');
     });
 
     // ── Session commands ──
-    reg('chainlink.sessionStart', async () => {
-        await executeChainlinkCommand(['session', 'start'], 'Starting session...');
+    reg('ai-chain.sessionStart', async () => {
+        await executeAiChainCommand(['session', 'start'], 'Starting session...');
     });
 
-    reg('chainlink.sessionEnd', async () => {
+    reg('ai-chain.sessionEnd', async () => {
         const notes = await vscode.window.showInputBox({
             prompt: 'Enter handoff notes (optional)',
             placeHolder: 'What should the next session know?',
@@ -140,37 +140,37 @@ function registerCommands(context: vscode.ExtensionContext): void {
         if (notes) {
             args.push('--notes', notes);
         }
-        await executeChainlinkCommand(args, 'Ending session...');
+        await executeAiChainCommand(args, 'Ending session...');
     });
 
-    reg('chainlink.sessionStatus', async () => {
-        await executeChainlinkCommand(['session', 'status'], 'Getting session status...');
+    reg('ai-chain.sessionStatus', async () => {
+        await executeAiChainCommand(['session', 'status'], 'Getting session status...');
     });
 
-    reg('chainlink.sessionWork', async () => {
+    reg('ai-chain.sessionWork', async () => {
         const id = await vscode.window.showInputBox({
             prompt: 'Issue ID to work on',
             placeHolder: 'Enter issue number',
         });
         if (!id) { return; }
-        await executeChainlinkCommand(['session', 'work', id], `Setting working issue to #${id}...`);
+        await executeAiChainCommand(['session', 'work', id], `Setting working issue to #${id}...`);
     });
 
-    reg('chainlink.sessionAction', async () => {
+    reg('ai-chain.sessionAction', async () => {
         const text = await vscode.window.showInputBox({
             prompt: 'Action breadcrumb',
             placeHolder: 'What are you working on right now?',
         });
         if (!text) { return; }
-        await executeChainlinkCommand(['session', 'action', text], 'Recording action...');
+        await executeAiChainCommand(['session', 'action', text], 'Recording action...');
     });
 
-    reg('chainlink.sessionLastHandoff', async () => {
-        await executeChainlinkCommand(['session', 'last-handoff'], 'Getting last handoff notes...');
+    reg('ai-chain.sessionLastHandoff', async () => {
+        await executeAiChainCommand(['session', 'last-handoff'], 'Getting last handoff notes...');
     });
 
     // ── Daemon commands ──
-    reg('chainlink.daemonStart', async () => {
+    reg('ai-chain.daemonStart', async () => {
         if (!daemonManager) {
             vscode.window.showErrorMessage('No workspace folder open');
             return;
@@ -178,69 +178,69 @@ function registerCommands(context: vscode.ExtensionContext): void {
         try {
             await daemonManager.start();
             updateStatusBar(true);
-            vscode.window.showInformationMessage('Chainlink daemon started');
+            vscode.window.showInformationMessage('AI-Chain daemon started');
         } catch (err) {
             const message = err instanceof Error ? err.message : String(err);
             vscode.window.showErrorMessage(`Failed to start daemon: ${message}`);
         }
     });
 
-    reg('chainlink.daemonStop', async () => {
+    reg('ai-chain.daemonStop', async () => {
         if (!daemonManager) {
             vscode.window.showErrorMessage('No workspace folder open');
             return;
         }
         daemonManager.stop();
         updateStatusBar(false);
-        vscode.window.showInformationMessage('Chainlink daemon stopped');
+        vscode.window.showInformationMessage('AI-Chain daemon stopped');
     });
 
-    reg('chainlink.daemonStatus', async () => {
+    reg('ai-chain.daemonStatus', async () => {
         if (!daemonManager) {
-            vscode.window.showInformationMessage('Chainlink: No workspace open');
+            vscode.window.showInformationMessage('AI-Chain: No workspace open');
             return;
         }
         const running = daemonManager.isRunning();
         const pid = daemonManager.getPid();
         if (running && pid) {
-            vscode.window.showInformationMessage(`Chainlink daemon running (PID: ${pid})`);
+            vscode.window.showInformationMessage(`AI-Chain daemon running (PID: ${pid})`);
         } else {
-            vscode.window.showInformationMessage('Chainlink daemon not running');
+            vscode.window.showInformationMessage('AI-Chain daemon not running');
         }
     });
 
     // ── Issue listing & navigation ──
-    reg('chainlink.listIssues', async () => {
-        await executeChainlinkCommand(['list'], 'Listing issues...');
+    reg('ai-chain.listIssues', async () => {
+        await executeAiChainCommand(['list'], 'Listing issues...');
     });
 
-    reg('chainlink.readyIssues', async () => {
-        await executeChainlinkCommand(['ready'], 'Listing ready issues...');
+    reg('ai-chain.readyIssues', async () => {
+        await executeAiChainCommand(['ready'], 'Listing ready issues...');
     });
 
-    reg('chainlink.blockedIssues', async () => {
-        await executeChainlinkCommand(['blocked'], 'Listing blocked issues...');
+    reg('ai-chain.blockedIssues', async () => {
+        await executeAiChainCommand(['blocked'], 'Listing blocked issues...');
     });
 
-    reg('chainlink.nextIssue', async () => {
-        await executeChainlinkCommand(['next'], 'Suggesting next issue...');
+    reg('ai-chain.nextIssue', async () => {
+        await executeAiChainCommand(['next'], 'Suggesting next issue...');
     });
 
-    reg('chainlink.treeView', async () => {
-        await executeChainlinkCommand(['tree'], 'Showing issue tree...');
+    reg('ai-chain.treeView', async () => {
+        await executeAiChainCommand(['tree'], 'Showing issue tree...');
     });
 
-    reg('chainlink.searchIssues', async () => {
+    reg('ai-chain.searchIssues', async () => {
         const query = await vscode.window.showInputBox({
             prompt: 'Search query',
             placeHolder: 'Enter search terms',
         });
         if (!query) { return; }
-        await executeChainlinkCommand(['search', query], `Searching for "${query}"...`);
+        await executeAiChainCommand(['search', query], `Searching for "${query}"...`);
     });
 
     // ── Issue creation ──
-    reg('chainlink.createIssue', async () => {
+    reg('ai-chain.createIssue', async () => {
         const title = await vscode.window.showInputBox({
             prompt: 'Issue title',
             placeHolder: 'Enter issue title',
@@ -257,10 +257,10 @@ function registerCommands(context: vscode.ExtensionContext): void {
             args.push('-p', priority);
         }
 
-        await executeChainlinkCommand(args, 'Creating issue...');
+        await executeAiChainCommand(args, 'Creating issue...');
     });
 
-    reg('chainlink.quickCreate', async () => {
+    reg('ai-chain.quickCreate', async () => {
         const title = await vscode.window.showInputBox({
             prompt: 'Issue title',
             placeHolder: 'Enter issue title',
@@ -285,10 +285,10 @@ function registerCommands(context: vscode.ExtensionContext): void {
             args.push('-l', label);
         }
 
-        await executeChainlinkCommand(args, 'Quick creating issue...');
+        await executeAiChainCommand(args, 'Quick creating issue...');
     });
 
-    reg('chainlink.createWithTemplate', async () => {
+    reg('ai-chain.createWithTemplate', async () => {
         const title = await vscode.window.showInputBox({
             prompt: 'Issue title',
             placeHolder: 'Enter issue title',
@@ -301,10 +301,10 @@ function registerCommands(context: vscode.ExtensionContext): void {
         );
         if (!template) { return; }
 
-        await executeChainlinkCommand(['create', title, '--template', template], `Creating ${template} issue...`);
+        await executeAiChainCommand(['create', title, '--template', template], `Creating ${template} issue...`);
     });
 
-    reg('chainlink.createSubissue', async () => {
+    reg('ai-chain.createSubissue', async () => {
         const parentId = await vscode.window.showInputBox({
             prompt: 'Parent issue ID',
             placeHolder: 'Enter parent issue number',
@@ -317,20 +317,20 @@ function registerCommands(context: vscode.ExtensionContext): void {
         });
         if (!title) { return; }
 
-        await executeChainlinkCommand(['subissue', parentId, title], 'Creating subissue...');
+        await executeAiChainCommand(['subissue', parentId, title], 'Creating subissue...');
     });
 
     // ── Issue details & modification ──
-    reg('chainlink.showIssue', async () => {
+    reg('ai-chain.showIssue', async () => {
         const id = await vscode.window.showInputBox({
             prompt: 'Issue ID',
             placeHolder: 'Enter issue number',
         });
         if (!id) { return; }
-        await executeChainlinkCommand(['show', id], `Showing issue #${id}...`);
+        await executeAiChainCommand(['show', id], `Showing issue #${id}...`);
     });
 
-    reg('chainlink.updateIssue', async () => {
+    reg('ai-chain.updateIssue', async () => {
         const id = await vscode.window.showInputBox({
             prompt: 'Issue ID to update',
             placeHolder: 'Enter issue number',
@@ -361,38 +361,38 @@ function registerCommands(context: vscode.ExtensionContext): void {
         }
         if (!newValue) { return; }
 
-        await executeChainlinkCommand(['update', id, field.value, newValue], `Updating issue #${id}...`);
+        await executeAiChainCommand(['update', id, field.value, newValue], `Updating issue #${id}...`);
     });
 
-    reg('chainlink.closeIssue', async () => {
+    reg('ai-chain.closeIssue', async () => {
         const id = await vscode.window.showInputBox({
             prompt: 'Issue ID to close',
             placeHolder: 'Enter issue number',
         });
         if (!id) { return; }
-        await executeChainlinkCommand(['close', id], `Closing issue #${id}...`);
+        await executeAiChainCommand(['close', id], `Closing issue #${id}...`);
     });
 
-    reg('chainlink.closeAllIssues', async () => {
+    reg('ai-chain.closeAllIssues', async () => {
         const confirm = await vscode.window.showWarningMessage(
             'Close all open issues?',
             { modal: true },
             'Close All'
         );
         if (confirm !== 'Close All') { return; }
-        await executeChainlinkCommand(['close-all'], 'Closing all issues...');
+        await executeAiChainCommand(['close-all'], 'Closing all issues...');
     });
 
-    reg('chainlink.reopenIssue', async () => {
+    reg('ai-chain.reopenIssue', async () => {
         const id = await vscode.window.showInputBox({
             prompt: 'Issue ID to reopen',
             placeHolder: 'Enter issue number',
         });
         if (!id) { return; }
-        await executeChainlinkCommand(['reopen', id], `Reopening issue #${id}...`);
+        await executeAiChainCommand(['reopen', id], `Reopening issue #${id}...`);
     });
 
-    reg('chainlink.deleteIssue', async () => {
+    reg('ai-chain.deleteIssue', async () => {
         const id = await vscode.window.showInputBox({
             prompt: 'Issue ID to delete',
             placeHolder: 'Enter issue number',
@@ -406,11 +406,11 @@ function registerCommands(context: vscode.ExtensionContext): void {
         );
         if (confirm !== 'Delete') { return; }
 
-        await executeChainlinkCommand(['delete', id, '-f'], `Deleting issue #${id}...`);
+        await executeAiChainCommand(['delete', id, '-f'], `Deleting issue #${id}...`);
     });
 
     // ── Comments & labels ──
-    reg('chainlink.addComment', async () => {
+    reg('ai-chain.addComment', async () => {
         const id = await vscode.window.showInputBox({
             prompt: 'Issue ID',
             placeHolder: 'Enter issue number',
@@ -423,10 +423,10 @@ function registerCommands(context: vscode.ExtensionContext): void {
         });
         if (!text) { return; }
 
-        await executeChainlinkCommand(['comment', id, text], `Adding comment to #${id}...`);
+        await executeAiChainCommand(['comment', id, text], `Adding comment to #${id}...`);
     });
 
-    reg('chainlink.addLabel', async () => {
+    reg('ai-chain.addLabel', async () => {
         const id = await vscode.window.showInputBox({
             prompt: 'Issue ID',
             placeHolder: 'Enter issue number',
@@ -439,10 +439,10 @@ function registerCommands(context: vscode.ExtensionContext): void {
         });
         if (!label) { return; }
 
-        await executeChainlinkCommand(['label', id, label], `Adding label to #${id}...`);
+        await executeAiChainCommand(['label', id, label], `Adding label to #${id}...`);
     });
 
-    reg('chainlink.removeLabel', async () => {
+    reg('ai-chain.removeLabel', async () => {
         const id = await vscode.window.showInputBox({
             prompt: 'Issue ID',
             placeHolder: 'Enter issue number',
@@ -455,11 +455,11 @@ function registerCommands(context: vscode.ExtensionContext): void {
         });
         if (!label) { return; }
 
-        await executeChainlinkCommand(['unlabel', id, label], `Removing label from #${id}...`);
+        await executeAiChainCommand(['unlabel', id, label], `Removing label from #${id}...`);
     });
 
     // ── Dependencies & relations ──
-    reg('chainlink.blockIssue', async () => {
+    reg('ai-chain.blockIssue', async () => {
         const id = await vscode.window.showInputBox({
             prompt: 'Issue ID that is blocked',
             placeHolder: 'Enter blocked issue number',
@@ -472,10 +472,10 @@ function registerCommands(context: vscode.ExtensionContext): void {
         });
         if (!blockerId) { return; }
 
-        await executeChainlinkCommand(['block', id, blockerId], `Blocking #${id} with #${blockerId}...`);
+        await executeAiChainCommand(['block', id, blockerId], `Blocking #${id} with #${blockerId}...`);
     });
 
-    reg('chainlink.unblockIssue', async () => {
+    reg('ai-chain.unblockIssue', async () => {
         const id = await vscode.window.showInputBox({
             prompt: 'Issue ID to unblock',
             placeHolder: 'Enter blocked issue number',
@@ -488,10 +488,10 @@ function registerCommands(context: vscode.ExtensionContext): void {
         });
         if (!blockerId) { return; }
 
-        await executeChainlinkCommand(['unblock', id, blockerId], `Unblocking #${id} from #${blockerId}...`);
+        await executeAiChainCommand(['unblock', id, blockerId], `Unblocking #${id} from #${blockerId}...`);
     });
 
-    reg('chainlink.relateIssues', async () => {
+    reg('ai-chain.relateIssues', async () => {
         const id1 = await vscode.window.showInputBox({
             prompt: 'First issue ID',
             placeHolder: 'Enter issue number',
@@ -504,10 +504,10 @@ function registerCommands(context: vscode.ExtensionContext): void {
         });
         if (!id2) { return; }
 
-        await executeChainlinkCommand(['relate', id1, id2], `Relating #${id1} and #${id2}...`);
+        await executeAiChainCommand(['relate', id1, id2], `Relating #${id1} and #${id2}...`);
     });
 
-    reg('chainlink.unrelateIssues', async () => {
+    reg('ai-chain.unrelateIssues', async () => {
         const id1 = await vscode.window.showInputBox({
             prompt: 'First issue ID',
             placeHolder: 'Enter issue number',
@@ -520,11 +520,11 @@ function registerCommands(context: vscode.ExtensionContext): void {
         });
         if (!id2) { return; }
 
-        await executeChainlinkCommand(['unrelate', id1, id2], `Unrelating #${id1} and #${id2}...`);
+        await executeAiChainCommand(['unrelate', id1, id2], `Unrelating #${id1} and #${id2}...`);
     });
 }
 
-async function executeChainlinkCommand(args: string[], statusMessage: string): Promise<void> {
+async function executeAiChainCommand(args: string[], statusMessage: string): Promise<void> {
     if (!daemonManager) {
         vscode.window.showErrorMessage('No workspace folder open');
         return;
@@ -540,7 +540,7 @@ async function executeChainlinkCommand(args: string[], statusMessage: string): P
             async () => {
                 const output = await daemonManager!.executeCommand(args);
                 if (output) {
-                    outputChannel.appendLine(`$ chainlink ${args.join(' ')}`);
+                    outputChannel.appendLine(`$ ai-chain ${args.join(' ')}`);
                     outputChannel.appendLine(output);
                     outputChannel.show(true);
 
@@ -555,7 +555,7 @@ async function executeChainlinkCommand(args: string[], statusMessage: string): P
     } catch (err) {
         const message = err instanceof Error ? err.message : String(err);
         outputChannel.appendLine(`Error: ${message}`);
-        vscode.window.showErrorMessage(`Chainlink: ${message}`);
+        vscode.window.showErrorMessage(`AI-Chain: ${message}`);
     }
 }
 
@@ -570,19 +570,19 @@ function getWorkspaceFolder(): string | undefined {
 
 function updateStatusBar(running: boolean): void {
     if (running) {
-        statusBarItem.text = '$(pulse) Chainlink';
-        statusBarItem.tooltip = 'Chainlink daemon running (click for status)';
+        statusBarItem.text = '$(pulse) AI-Chain';
+        statusBarItem.tooltip = 'AI-Chain daemon running (click for status)';
         statusBarItem.backgroundColor = undefined;
     } else {
-        statusBarItem.text = '$(circle-slash) Chainlink';
-        statusBarItem.tooltip = 'Chainlink daemon not running (click for status)';
+        statusBarItem.text = '$(circle-slash) AI-Chain';
+        statusBarItem.tooltip = 'AI-Chain daemon not running (click for status)';
         statusBarItem.backgroundColor = new vscode.ThemeColor('statusBarItem.warningBackground');
     }
     statusBarItem.show();
 }
 
 function handleConfigChange(): void {
-    const config = vscode.workspace.getConfiguration('chainlink');
+    const config = vscode.workspace.getConfiguration('ai-chain');
     const newOverridePath = config.get<string>('binaryPath');
 
     // If binary path changed, we need to restart the daemon
@@ -593,7 +593,7 @@ function handleConfigChange(): void {
         const workspaceFolder = getWorkspaceFolder();
         if (workspaceFolder) {
             daemonManager = new DaemonManager({
-                extensionPath: vscode.extensions.getExtension('chainlink.chainlink-issue-tracker')?.extensionPath || '',
+                extensionPath: vscode.extensions.getExtension('ai-chain.chainlink-issue-tracker')?.extensionPath || '',
                 workspaceFolder,
                 outputChannel,
                 overrideBinaryPath: newOverridePath,
@@ -611,7 +611,7 @@ function handleConfigChange(): void {
 }
 
 /**
- * Adds the chainlink binary directory to PATH for all VS Code terminals and tasks.
+ * Adds the ai-chain binary directory to PATH for all VS Code terminals and tasks.
  * Uses VS Code's EnvironmentVariableCollection API which persists across sessions.
  * This allows `chainlink` commands to work in terminals and from AI agents.
  */
@@ -636,7 +636,7 @@ function addToPath(context: vscode.ExtensionContext, binDir: string): void {
 }
 
 /**
- * Installs chainlink binary to user's personal bin directory.
+ * Installs ai-chain binary to user's personal bin directory.
  * This ensures the binary is available in shells that bypass VS Code's environment,
  * such as Git Bash spawned by Claude Code or other AI coding assistants.
  *
@@ -661,7 +661,7 @@ async function installToUserBin(extensionPath: string, output: vscode.OutputChan
 
     // Find source binary
     const sourceBinary = resolveBinaryPath(extensionPath);
-    const targetName = isWindows ? 'chainlink.exe' : 'chainlink';
+    const targetName = isWindows ? 'ai-chain.exe' : 'ai-chain';
 
     // Try each candidate directory
     for (const binDir of candidates) {
@@ -674,7 +674,7 @@ async function installToUserBin(extensionPath: string, output: vscode.OutputChan
 
         // Always overwrite to ensure latest version
         if (fs.existsSync(targetPath)) {
-            output.appendLine(`Updating chainlink at ${targetPath}`);
+            output.appendLine(`Updating ai-chain at ${targetPath}`);
         }
 
         // Copy binary to user bin
@@ -686,7 +686,7 @@ async function installToUserBin(extensionPath: string, output: vscode.OutputChan
                 fs.chmodSync(targetPath, 0o755);
             }
 
-            output.appendLine(`Installed chainlink to ${targetPath}`);
+            output.appendLine(`Installed ai-chain to ${targetPath}`);
             return true;
         } catch (err) {
             output.appendLine(`Failed to copy to ${targetPath}: ${err}`);
@@ -709,7 +709,7 @@ async function installToUserBin(extensionPath: string, output: vscode.OutputChan
             fs.chmodSync(targetPath, 0o755);
         }
 
-        output.appendLine(`Installed chainlink to ${targetPath}`);
+        output.appendLine(`Installed ai-chain to ${targetPath}`);
 
         // Warn user they may need to add to PATH
         const pathHint = isWindows
@@ -775,7 +775,7 @@ function checkPythonForHooks(workspaceFolder: string, output: vscode.OutputChann
     if (!pythonFound) {
         output.appendLine('WARNING: Python not found but Claude Code hooks require it');
         vscode.window.showWarningMessage(
-            'Chainlink: Python is required for Claude Code hooks but was not found. ' +
+            'AI-Chain: Python is required for Claude Code hooks but was not found. ' +
             'Install Python and ensure it\'s in your PATH for hooks to work.',
             'Install Python',
             'Dismiss'

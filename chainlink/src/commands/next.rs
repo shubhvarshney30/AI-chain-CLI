@@ -38,7 +38,7 @@ pub fn run(db: &Database) -> Result<()> {
     if ready.is_empty() {
         println!("No issues ready to work on.");
         println!(
-            "Use 'chainlink list' to see all issues or 'chainlink blocked' to see blocked issues."
+            "Use 'ai-chain list' to see all issues or 'ai-chain blocked' to see blocked issues."
         );
         return Ok(());
     }
@@ -99,7 +99,7 @@ pub fn run(db: &Database) -> Result<()> {
     }
 
     println!();
-    println!("Run: chainlink session work {}", top.id);
+    println!("Run: ai-chain session work {}", top.id);
 
     // Show runners-up if any
     if scored.len() > 1 {

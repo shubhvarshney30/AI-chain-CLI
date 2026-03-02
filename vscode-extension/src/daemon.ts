@@ -14,7 +14,7 @@ export interface DaemonOptions {
 export class DaemonManager {
     private process: cp.ChildProcess | null = null;
     private binaryPath: string;
-    private chainlinkDir: string;
+    private aiChainDir: string;
     private outputChannel: vscode.OutputChannel;
     private isShuttingDown = false;
 
@@ -23,15 +23,15 @@ export class DaemonManager {
             options.extensionPath,
             options.overrideBinaryPath
         );
-        this.chainlinkDir = path.join(options.workspaceFolder, '.chainlink');
+        this.aiChainDir = path.join(options.workspaceFolder, '.chainlink');
         this.outputChannel = options.outputChannel;
     }
 
     /**
-     * Checks if the .chainlink directory exists in the workspace.
+     * Checks if the .ai-chain directory exists in the workspace.
      */
-    public hasChainlinkProject(): boolean {
-        return fs.existsSync(this.chainlinkDir);
+    public hasAiChainProject(): boolean {
+        return fs.existsSync(this.aiChainDir);
     }
 
     /**
@@ -44,10 +44,10 @@ export class DaemonManager {
             return;
         }
 
-        if (!this.hasChainlinkProject()) {
+        if (!this.hasAiChainProject()) {
             throw new Error(
-                `No .chainlink directory found in ${this.options.workspaceFolder}. ` +
-                'Run "chainlink init" first.'
+                `No .ai-chain directory found in ${this.options.workspaceFolder}. ` +
+                'Run "ai-chain init" first.'
             );
         }
 
@@ -55,13 +55,13 @@ export class DaemonManager {
         ensureExecutable(this.binaryPath);
 
         this.outputChannel.appendLine(`Starting daemon: ${this.binaryPath}`);
-        this.outputChannel.appendLine(`Chainlink dir: ${this.chainlinkDir}`);
+        this.outputChannel.appendLine(`Chainlink dir: ${this.aiChainDir}`);
 
         this.isShuttingDown = false;
 
         // Spawn the daemon with stdin pipe for zombie prevention
         // When VS Code crashes/closes, the pipe breaks and the daemon exits
-        this.process = cp.spawn(this.binaryPath, ['daemon', 'run', '--dir', this.chainlinkDir], {
+        this.process = cp.spawn(this.binaryPath, ['daemon', 'run', '--dir', this.aiChainDir], {
             stdio: ['pipe', 'pipe', 'pipe'],
             detached: false, // Keep attached to parent
             windowsHide: true,
@@ -98,7 +98,7 @@ export class DaemonManager {
         // Handle errors
         this.process.on('error', (err) => {
             this.outputChannel.appendLine(`Daemon error: ${err.message}`);
-            vscode.window.showErrorMessage(`Chainlink daemon error: ${err.message}`);
+            vscode.window.showErrorMessage(`AI-Chain daemon error: ${err.message}`);
             this.process = null;
         });
 
@@ -166,7 +166,7 @@ export class DaemonManager {
     }
 
     /**
-     * Executes a chainlink command and returns the output.
+     * Executes a ai-chain command and returns the output.
      */
     public async executeCommand(args: string[]): Promise<string> {
         ensureExecutable(this.binaryPath);

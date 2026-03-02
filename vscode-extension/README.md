@@ -1,4 +1,4 @@
-# Chainlink Issue Tracker - VS Code Extension
+# AI-Chain Issue Tracker - VS Code Extension
 
 A simple, lean issue tracker for AI-assisted development, integrated directly into VS Code.
 
@@ -7,7 +7,7 @@ A simple, lean issue tracker for AI-assisted development, integrated directly in
 - **Session Management**: Start/end work sessions with handoff notes for context preservation
 - **Context Compression Resilience**: Breadcrumb tracking via `session action` survives AI context resets
 - **Issue Tracking**: Create, update, and manage issues without leaving your editor
-- **Quick Workflow**: `chainlink quick` creates, labels, and starts work in one command
+- **Quick Workflow**: `ai-chain quick` creates, labels, and starts work in one command
 - **Issue Templates**: Built-in templates for bugs, features, audits, investigations, and more
 - **JSON & Quiet Modes**: `--json` for structured output, `--quiet` for pipe-friendly results
 - **Stale Session Detection**: Auto-ends sessions idle >4 hours on next startup
@@ -21,9 +21,9 @@ A simple, lean issue tracker for AI-assisted development, integrated directly in
 
 ## Installation
 
-1. Install from the VS Code Extensions Marketplace (search "Chainlink Issue Tracker")
+1. Install from the VS Code Extensions Marketplace (search "AI-Chain Issue Tracker")
 2. Open a project folder
-3. Run `Chainlink: Initialize Project` from the command palette
+3. Run `AI-Chain: Initialize Project` from the command palette
 
 ## Commands
 
@@ -33,64 +33,64 @@ All commands are available from the VS Code Command Palette (Ctrl+Shift+P / Cmd+
 
 | VS Code Command | CLI Equivalent | Description |
 |-----------------|----------------|-------------|
-| `Chainlink: Start Session` | `chainlink session start` | Start a new work session |
-| `Chainlink: End Session` | `chainlink session end --notes "..."` | End session with optional handoff notes |
-| `Chainlink: Session Status` | `chainlink session status` | Show current session info and last action |
-| `Chainlink: Set Working Issue` | `chainlink session work <id>` | Set the issue you're currently working on |
-| `Chainlink: Record Action Breadcrumb` | `chainlink session action "..."` | Record a breadcrumb (survives context compression) |
-| `Chainlink: Show Last Handoff Notes` | `chainlink session last-handoff` | Retrieve handoff notes from the previous session |
+| `AI-Chain: Start Session` | `ai-chain session start` | Start a new work session |
+| `AI-Chain: End Session` | `ai-chain session end --notes "..."` | End session with optional handoff notes |
+| `AI-Chain: Session Status` | `ai-chain session status` | Show current session info and last action |
+| `AI-Chain: Set Working Issue` | `ai-chain session work <id>` | Set the issue you're currently working on |
+| `AI-Chain: Record Action Breadcrumb` | `ai-chain session action "..."` | Record a breadcrumb (survives context compression) |
+| `AI-Chain: Show Last Handoff Notes` | `ai-chain session last-handoff` | Retrieve handoff notes from the previous session |
 
 ### Issue Creation
 
 | VS Code Command | CLI Equivalent | Description |
 |-----------------|----------------|-------------|
-| `Chainlink: Create Issue` | `chainlink create <title> -p <priority>` | Create a new issue with priority picker |
-| `Chainlink: Quick Create` | `chainlink quick <title> -p <pri> -l <label>` | Create + label + set as active work item |
-| `Chainlink: Create from Template` | `chainlink create <title> --template <tmpl>` | Create from template (bug/feature/audit/etc.) |
-| `Chainlink: Create Subissue` | `chainlink subissue <parent> <title>` | Create a subissue under a parent |
+| `AI-Chain: Create Issue` | `ai-chain create <title> -p <priority>` | Create a new issue with priority picker |
+| `AI-Chain: Quick Create` | `ai-chain quick <title> -p <pri> -l <label>` | Create + label + set as active work item |
+| `AI-Chain: Create from Template` | `ai-chain create <title> --template <tmpl>` | Create from template (bug/feature/audit/etc.) |
+| `AI-Chain: Create Subissue` | `ai-chain subissue <parent> <title>` | Create a subissue under a parent |
 
 ### Issue Management
 
 | VS Code Command | CLI Equivalent | Description |
 |-----------------|----------------|-------------|
-| `Chainlink: Show Issue Details` | `chainlink show <id>` | View details of a specific issue |
-| `Chainlink: Update Issue` | `chainlink update <id> ...` | Update title, description, or priority |
-| `Chainlink: Close Issue` | `chainlink close <id>` | Close an issue |
-| `Chainlink: Close All Issues` | `chainlink close-all` | Close all open issues (with confirmation) |
-| `Chainlink: Reopen Issue` | `chainlink reopen <id>` | Reopen a closed issue |
-| `Chainlink: Delete Issue` | `chainlink delete <id>` | Delete an issue (with confirmation) |
+| `AI-Chain: Show Issue Details` | `ai-chain show <id>` | View details of a specific issue |
+| `AI-Chain: Update Issue` | `ai-chain update <id> ...` | Update title, description, or priority |
+| `AI-Chain: Close Issue` | `ai-chain close <id>` | Close an issue |
+| `AI-Chain: Close All Issues` | `ai-chain close-all` | Close all open issues (with confirmation) |
+| `AI-Chain: Reopen Issue` | `ai-chain reopen <id>` | Reopen a closed issue |
+| `AI-Chain: Delete Issue` | `ai-chain delete <id>` | Delete an issue (with confirmation) |
 
 ### Comments, Labels & Dependencies
 
 | VS Code Command | CLI Equivalent | Description |
 |-----------------|----------------|-------------|
-| `Chainlink: Add Comment` | `chainlink comment <id> "text"` | Add a comment to an issue |
-| `Chainlink: Add Label` | `chainlink label <id> <label>` | Add a label to an issue |
-| `Chainlink: Remove Label` | `chainlink unlabel <id> <label>` | Remove a label from an issue |
-| `Chainlink: Block Issue` | `chainlink block <id> <blocker>` | Mark issue as blocked by another |
-| `Chainlink: Unblock Issue` | `chainlink unblock <id> <blocker>` | Remove blocking relationship |
-| `Chainlink: Relate Issues` | `chainlink relate <id1> <id2>` | Link two related issues together |
-| `Chainlink: Unrelate Issues` | `chainlink unrelate <id1> <id2>` | Remove relationship between issues |
+| `AI-Chain: Add Comment` | `ai-chain comment <id> "text"` | Add a comment to an issue |
+| `AI-Chain: Add Label` | `ai-chain label <id> <label>` | Add a label to an issue |
+| `AI-Chain: Remove Label` | `ai-chain unlabel <id> <label>` | Remove a label from an issue |
+| `AI-Chain: Block Issue` | `ai-chain block <id> <blocker>` | Mark issue as blocked by another |
+| `AI-Chain: Unblock Issue` | `ai-chain unblock <id> <blocker>` | Remove blocking relationship |
+| `AI-Chain: Relate Issues` | `ai-chain relate <id1> <id2>` | Link two related issues together |
+| `AI-Chain: Unrelate Issues` | `ai-chain unrelate <id1> <id2>` | Remove relationship between issues |
 
 ### Navigation & Search
 
 | VS Code Command | CLI Equivalent | Description |
 |-----------------|----------------|-------------|
-| `Chainlink: List Issues` | `chainlink list` | Show all open issues |
-| `Chainlink: Show Ready Issues` | `chainlink ready` | List issues ready to work on (no blockers) |
-| `Chainlink: Show Blocked Issues` | `chainlink blocked` | List all blocked issues |
-| `Chainlink: Suggest Next Issue` | `chainlink next` | Recommend the next issue to work on |
-| `Chainlink: Show Issue Tree` | `chainlink tree` | Show all issues in a tree hierarchy |
-| `Chainlink: Search Issues` | `chainlink search <query>` | Search issues by keyword |
+| `AI-Chain: List Issues` | `ai-chain list` | Show all open issues |
+| `AI-Chain: Show Ready Issues` | `ai-chain ready` | List issues ready to work on (no blockers) |
+| `AI-Chain: Show Blocked Issues` | `ai-chain blocked` | List all blocked issues |
+| `AI-Chain: Suggest Next Issue` | `ai-chain next` | Recommend the next issue to work on |
+| `AI-Chain: Show Issue Tree` | `ai-chain tree` | Show all issues in a tree hierarchy |
+| `AI-Chain: Search Issues` | `ai-chain search <query>` | Search issues by keyword |
 
 ### Setup & Daemon
 
 | VS Code Command | CLI Equivalent | Description |
 |-----------------|----------------|-------------|
-| `Chainlink: Initialize Project` | `chainlink init` | Initialize chainlink in current workspace |
-| `Chainlink: Start Daemon` | `chainlink daemon start` | Manually start the background daemon |
-| `Chainlink: Stop Daemon` | `chainlink daemon stop` | Stop the background daemon |
-| `Chainlink: Daemon Status` | `chainlink daemon status` | Check if daemon is running |
+| `AI-Chain: Initialize Project` | `ai-chain init` | Initialize ai-chain in current workspace |
+| `AI-Chain: Start Daemon` | `ai-chain daemon start` | Manually start the background daemon |
+| `AI-Chain: Stop Daemon` | `ai-chain daemon stop` | Stop the background daemon |
+| `AI-Chain: Daemon Status` | `ai-chain daemon status` | Check if daemon is running |
 
 > **Tip:** All commands also work via CLI. Add `--quiet` / `-q` for minimal output, or `--json` for structured output.
 
@@ -100,9 +100,9 @@ All commands are available from the VS Code Command Palette (Ctrl+Shift+P / Cmd+
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `chainlink.binaryPath` | `""` | Override path to chainlink binary (for development) |
-| `chainlink.autoStartDaemon` | `true` | Auto-start daemon when .chainlink project detected |
-| `chainlink.showOutputChannel` | `false` | Show output channel for daemon logs |
+| `ai-chain.binaryPath` | `""` | Override path to ai-chain binary (for development) |
+| `ai-chain.autoStartDaemon` | `true` | Auto-start daemon when .chainlink project detected |
+| `ai-chain.showOutputChannel` | `false` | Show output channel for daemon logs |
 
 ### Hook Configuration
 
@@ -112,7 +112,7 @@ AI behavior is controlled by `.chainlink/hook-config.json` in your project:
 {
   "tracking_mode": "strict",
   "blocked_git_commands": ["git push", "git commit", "..."],
-  "allowed_bash_prefixes": ["chainlink ", "git status", "..."]
+  "allowed_bash_prefixes": ["ai-chain ", "git status", "..."]
 }
 ```
 
@@ -143,7 +143,7 @@ Rules in `.chainlink/rules/` control what gets injected into AI prompts:
 | `project.md` | Your project-specific rules |
 | `rust.md`, `python.md`, etc. | Language-specific best practices |
 
-Edit any file and changes take effect on the next prompt. Reset with `chainlink init --force`.
+Edit any file and changes take effect on the next prompt. Reset with `ai-chain init --force`.
 
 ## Development
 
@@ -186,7 +186,7 @@ node scripts/build-binaries.js --platform linux
 
 1. Open the `vscode-extension` folder in VS Code
 2. Press F5 to launch Extension Development Host
-3. Set `chainlink.binaryPath` to your local debug binary path
+3. Set `ai-chain.binaryPath` to your local debug binary path
 
 ## Architecture
 
@@ -197,9 +197,9 @@ vscode-extension/
 │   ├── daemon.ts       # Daemon lifecycle management
 │   └── platform.ts     # Platform detection, binary resolution
 ├── bin/                # Platform binaries (populated by build script)
-│   ├── chainlink-win.exe
-│   ├── chainlink-linux
-│   └── chainlink-darwin
+│   ├── ai-chain-win.exe
+│   ├── ai-chain-linux
+│   └── ai-chain-darwin
 ├── scripts/
 │   └── build-binaries.js  # Cross-compilation orchestration
 └── package.json
@@ -214,11 +214,11 @@ The daemon runs as a background process that:
 
 ## Using with Any AI Agent
 
-Chainlink includes a context provider script that works with **any** AI coding assistant, not just Claude Code.
+AI-Chain includes a context provider script that works with **any** AI coding assistant, not just Claude Code.
 
 ### Context Provider
 
-After running `Chainlink: Initialize Project`, you'll have a context provider at:
+After running `AI-Chain: Initialize Project`, you'll have a context provider at:
 ```
 .chainlink/integrations/context-provider.py
 ```
@@ -235,12 +235,12 @@ Add to your `~/.bashrc`, `~/.zshrc`, or PowerShell profile:
 
 **Bash/Zsh:**
 ```bash
-# Copy chainlink context to clipboard
-chainlink-ctx() {
+# Copy ai-chain context to clipboard
+ai-chain-ctx() {
     python .chainlink/integrations/context-provider.py --clipboard
 }
 
-# Aider with chainlink context
+# Aider with ai-chain context
 aider-cl() {
     python .chainlink/integrations/context-provider.py --format md > /tmp/cl-ctx.md
     aider --read /tmp/cl-ctx.md "$@"
@@ -249,7 +249,7 @@ aider-cl() {
 
 **PowerShell:**
 ```powershell
-function chainlink-ctx {
+function ai-chain-ctx {
     python .chainlink\integrations\context-provider.py | Set-Clipboard
 }
 ```
@@ -286,15 +286,15 @@ python .chainlink/integrations/context-provider.py --format md --rules > .cursor
 ### What Gets Injected
 
 ```xml
-<chainlink-session>
+<ai-chain-session>
 Session #5 active
 Working on: #12 Fix authentication bug
-</chainlink-session>
+</ai-chain-session>
 
-<chainlink-issues>
+<ai-chain-issues>
 Ready issues (unblocked):
   #12   high     Fix authentication bug
-</chainlink-issues>
+</ai-chain-issues>
 
 <coding-rules>
 ### Rust Best Practices
@@ -303,7 +303,7 @@ Ready issues (unblocked):
 </coding-rules>
 ```
 
-For full documentation, see the [main README](https://github.com/dollspace-gay/chainlink#using-chainlink-with-any-ai-agent).
+For full documentation, see the [main README](https://github.com/brainRottedCoder/ai-chain#using-ai-chain-with-any-ai-agent).
 
 ## License
 
