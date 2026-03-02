@@ -14,8 +14,6 @@ mid-session, you lose track of what was being worked on. AI-Chain-CLI keeps that
 memory alive with session handoff notes, breadcrumb actions, and a beautiful
 interactive TUI dashboard.
 
-![AI-Chain-CLI: The Missing Memory Layer for AI-Assisted Development](images/infographic.png)
-
 ---
 
 ## 📋 Table of Contents
