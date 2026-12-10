@@ -123,7 +123,7 @@ After installation, the `ai-chain` command will be available in your terminal.
 
 ```bash
 # Clone the repository
-git clone https://github.com/brainRottedCoder/AI-chain-CLI.git
+git clone https://github.com/shubhvarshney30/AI-chain-CLI.git
 cd AI-chain-CLI/chainlink
 
 # Option 1: Install globally

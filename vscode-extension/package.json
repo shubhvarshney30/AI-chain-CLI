@@ -198,11 +198,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/brainRottedCoder/ai-chain"
+    "url": "https://github.com/shubhvarshney30/ai-chain"
   },
   "bugs": {
-    "url": "https://github.com/brainRottedCoder/ai-chain/issues"
+    "url": "https://github.com/shubhvarshney30/ai-chain/issues"
   },
-  "homepage": "https://github.com/brainRottedCoder/ai-chain#readme",
+  "homepage": "https://github.com/shubhvarshney30/ai-chain#readme",
   "license": "MIT"
 }

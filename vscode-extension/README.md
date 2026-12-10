@@ -303,7 +303,7 @@ Ready issues (unblocked):
 </coding-rules>
 ```
 
-For full documentation, see the [main README](https://github.com/brainRottedCoder/ai-chain#using-ai-chain-with-any-ai-agent).
+For full documentation, see the [main README](https://github.com/shubhvarshney30/ai-chain#using-ai-chain-with-any-ai-agent).
 
 ## License
 
